@@ -21,7 +21,13 @@ interface Options {
 
 export async function apiRoutes(app: FastifyInstance, { db, secure }: Options) {
   await app.register(cookie);
-  await app.register(rateLimit, { global: false });
+  await app.register(rateLimit, {
+    global: false,
+    keyGenerator(request) {
+      const client = request.headers['x-vercel-forwarded-for'];
+      return process.env.VERCEL === '1' && typeof client === 'string' ? client : request.ip;
+    },
+  });
   const name = secure ? '__Host-clearlist' : 'clearlist';
   const flags = { path: '/', httpOnly: true, sameSite: 'lax', secure } as const;
   const dummyHash = await hashPassword(randomBytes(32));

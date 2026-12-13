@@ -1,0 +1,7 @@
+.env*
+.git
+.vercel
+design
+dist
+node_modules
+server/generated

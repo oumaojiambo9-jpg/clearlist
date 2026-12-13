@@ -77,7 +77,7 @@ test('list navigation, failed saves and deletion confirmation', async (t) => {
   const fill = (name: string, value: string) =>
     fireEvent.change(view.getByRole('textbox', { name }), { target: { value } });
   await view.findByText('Create your first list');
-  assert.equal(location.search, '');
+  await waitFor(() => assert.equal(location.search, ''));
   fill('List name', 'Books');
   failRead = true;
   click('Create list');
@@ -114,7 +114,7 @@ test('list navigation, failed saves and deletion confirmation', async (t) => {
   click('Create new list');
   await view.findByRole('heading', { name: 'Travel' });
   assert.equal(view.queryByText('Poetry'), null);
-  assert.equal(location.search, '?list=' + lists[1].id);
+  await waitFor(() => assert.equal(location.search, '?list=' + lists[1].id));
   await view.findByText('No items in Travel yet');
   let resolveRead!: (result: Response) => void;
   lateRead = new Promise(resolve => { resolveRead = resolve; });
@@ -162,6 +162,6 @@ test('list navigation, failed saves and deletion confirmation', async (t) => {
   click('Delete list "Books"');
   click('Delete list');
   await view.findByText('Create your first list');
-  assert.equal(location.search, '');
+  await waitFor(() => assert.equal(location.search, ''));
   assert.equal(deletes, 2);
 });

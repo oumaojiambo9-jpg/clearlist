@@ -30,3 +30,14 @@ After the first successful start, remove both values from `.env`. The account pe
 - `pnpm db:validate` checks the schema. Use `pnpm db:status` for migration status and `pnpm db:studio` for local data inspection.
 - `pnpm build` type-checks and builds the frontend. Keep the server TypeScript files and production dependencies alongside `dist/`.
 - The developer applies committed migrations with `pnpm db:deploy` against the deployment database. Run `pnpm start` behind an HTTPS reverse proxy that preserves the public Host header. Production cookies require HTTPS.
+
+## Vercel
+
+Use the repository root and the Vite preset with Node.js 26.x. Leave the install, build and output overrides off. `vercel.json` pins pnpm, runs `pnpm vercel-build`, serves `dist` and routes `/api/*` to a single Fastify function. The build generates Prisma Client and leaves migrations to the developer.
+
+1. Set `DATABASE_URL` for Production to the pooled Neon connection string including its TLS options. Keep the direct connection string for developer-run migrations. Never prefix secrets with `VITE_`.
+2. For initial setup, add `SUPERADMIN_USERNAME` and `SUPERADMIN_PASSWORD` as sensitive Production variables. Leave both unset for normal operation. Give previews a separate migrated database if enabled.
+3. Deploy the configured source. Open `/api/health` and verify HTTP 200 with `{"status":"ok"}`. This first API request starts Fastify and runs account setup. Confirm login, then remove the bootstrap variables and redeploy.
+4. Check sign-up, refresh, list and item changes across two sessions, and logout. Confirm a signed-out visit to `/api/lists` returns HTTP 401.
+
+For local verification, `pnpm test:vercel` exercises the function over HTTP with a temporary account in the migrated development database. It does not deploy the project.

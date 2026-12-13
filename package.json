@@ -5,7 +5,7 @@
   "type": "module",
   "packageManager": "pnpm@12.20.0",
   "engines": {
-    "node": ">=26.0.0 <27"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "pnpm run --parallel \"/^dev:(api|web)$/\"",
@@ -21,7 +21,9 @@
     "test": "tsx --test tests/*.test.tsx server/*.test.ts",
     "test:lists": "node --test server/lists.integration.ts",
     "test:auth": "node --test server/auth.integration.ts",
+    "test:vercel": "node --test server/vercel.integration.ts",
     "build": "pnpm typecheck && vite build",
+    "vercel-build": "pnpm db:generate && pnpm build",
     "start": "node server/index.ts --production"
   },
   "dependencies": {

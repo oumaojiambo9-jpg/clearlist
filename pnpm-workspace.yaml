@@ -1,0 +1,7 @@
+minimumReleaseAgeExclude:
+  - tsx@4.23.16
+allowBuilds:
+  '@prisma/engines': true
+  prisma: true
+  esbuild: true
+  argon2: true

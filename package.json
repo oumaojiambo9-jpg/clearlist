@@ -1,0 +1,56 @@
+{
+  "name": "clearlist",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@12.20.0",
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "scripts": {
+    "dev": "pnpm run --parallel \"/^dev:(api|web)$/\"",
+    "dev:web": "vite",
+    "dev:api": "node --watch server/index.ts",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:status": "prisma migrate status",
+    "db:studio": "prisma studio",
+    "db:validate": "prisma validate",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.tsx server/*.test.ts",
+    "test:lists": "node --test server/lists.integration.ts",
+    "test:auth": "node --test server/auth.integration.ts",
+    "build": "pnpm typecheck && vite build",
+    "start": "node server/index.ts --production"
+  },
+  "dependencies": {
+    "@fastify/cookie": "11.1.5",
+    "@fastify/rate-limit": "11.3.0",
+    "@fastify/static": "11.0.0",
+    "@prisma/adapter-pg": "7.10.0",
+    "@prisma/client": "7.10.0",
+    "argon2": "0.45.2",
+    "fastify": "5.12.9",
+    "lucide-react": "1.91.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sonner": "2.0.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/jsdom": "30.0.0",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "jsdom": "31.2.0",
+    "prisma": "7.10.0",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  }
+}

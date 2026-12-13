@@ -1,0 +1,57 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../server/generated/prisma"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                   String    @id @default(uuid()) @db.Uuid
+  identifier           String
+  normalizedIdentifier String    @unique
+  passwordHash         String
+  isSuperadmin         Boolean   @default(false)
+  createdAt            DateTime  @default(now()) @db.Timestamptz(3)
+  sessions             Session[]
+  lists                List[]
+}
+
+model Session {
+  tokenHash String   @id
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  expiresAt DateTime @db.Timestamptz(3)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model List {
+  id        String   @id @default(uuid()) @db.Uuid
+  ownerId   String   @db.Uuid
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name      String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+  items     Item[]
+
+  @@index([ownerId, createdAt, id])
+}
+
+model Item {
+  id        String   @id @default(uuid()) @db.Uuid
+  listId    String   @db.Uuid
+  list      List     @relation(fields: [listId], references: [id], onDelete: Cascade)
+  text      String
+  done      Boolean  @default(false)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([listId, done, createdAt, id])
+}

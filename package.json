@@ -23,7 +23,7 @@
     "test:auth": "node --test server/auth.integration.ts",
     "test:vercel": "node --test server/vercel.integration.ts",
     "build": "pnpm typecheck && vite build",
-    "vercel-build": "pnpm db:generate && pnpm build",
+    "build:vercel": "pnpm db:generate && pnpm build",
     "start": "node server/index.ts --production"
   },
   "dependencies": {

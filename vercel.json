@@ -2,10 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "build": {
-    "env": { "NODEJS_HELPERS": "0" }
+    "env": {
+      "NODEJS_HELPERS": "0",
+      "pnpm_config_node_linker": "hoisted"
+    }
   },
   "installCommand": "npx --yes pnpm@12.20.0 install --frozen-lockfile",
-  "buildCommand": "npx --yes pnpm@12.20.0 run vercel-build",
+  "buildCommand": "npx --yes pnpm@12.20.0 run build:vercel",
   "outputDirectory": "dist",
   "functions": {
     "api/index.ts": {

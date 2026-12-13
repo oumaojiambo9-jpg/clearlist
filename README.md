@@ -33,7 +33,7 @@ After the first successful start, remove both values from `.env`. The account pe
 
 ## Vercel
 
-Use the repository root and the Vite preset with Node.js 26.x. Leave the install, build and output overrides off. `vercel.json` pins pnpm, runs `pnpm vercel-build`, serves `dist` and routes `/api/*` to a single Fastify function. The build generates Prisma Client and leaves migrations to the developer.
+Use the repository root and the Vite preset with Node.js 26.x. Leave the install, build and output overrides off. `vercel.json` pins pnpm, installs a hoisted dependency tree, runs `pnpm build:vercel`, serves `dist` and routes `/api/*` to a single Fastify function. The build generates Prisma Client and leaves migrations to the developer.
 
 1. Set `DATABASE_URL` for Production to the pooled Neon connection string including its TLS options. Keep the direct connection string for developer-run migrations. Never prefix secrets with `VITE_`.
 2. For initial setup, add `SUPERADMIN_USERNAME` and `SUPERADMIN_PASSWORD` as sensitive Production variables. Leave both unset for normal operation. Give previews a separate migrated database if enabled.

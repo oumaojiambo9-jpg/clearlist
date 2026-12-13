@@ -1,7 +1,6 @@
-import fastifyStatic from '@fastify/static';
 import Fastify from 'fastify';
 
-export function createApp(checkDatabase: () => Promise<void>, webRoot?: string) {
+export function createApp(checkDatabase: () => Promise<void>) {
   const app = Fastify();
 
   app.get('/api/health', async (_, reply) => {
@@ -13,10 +12,6 @@ export function createApp(checkDatabase: () => Promise<void>, webRoot?: string) 
       return reply.code(503).send({ status: 'unavailable' });
     }
   });
-
-  if (webRoot) {
-    app.register(fastifyStatic, { root: webRoot, wildcard: false });
-  }
 
   return app;
 }

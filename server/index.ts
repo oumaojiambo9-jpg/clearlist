@@ -2,7 +2,11 @@ import { resolve } from 'node:path';
 import { createServer } from './server.ts';
 
 const production = process.argv.includes('--production');
-const app = createServer(production, production ? resolve(import.meta.dirname, '../dist') : undefined);
+const app = createServer(production);
+if (production) {
+  const { default: fastifyStatic } = await import('@fastify/static');
+  app.register(fastifyStatic, { root: resolve(import.meta.dirname, '../dist'), wildcard: false });
+}
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.once(signal, () => app.close());
 }
